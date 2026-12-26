@@ -6,7 +6,6 @@ export type Role = {
   org: string
   period: string
   current?: boolean
-  summary: string
   metrics: Metric[]
 }
 
@@ -16,7 +15,6 @@ export type Project = {
   period: string
   blurb: string
   metrics: Metric[]
-  stack: string[]
   href?: string
 }
 
@@ -45,8 +43,7 @@ export const profile = {
 
   about: {
     paragraphs: [
-      "I'm an AI Engineer at H2 Analytics, building the geospatial intelligence layer that lets autonomous AI agents reason about terrain, proximity and travel time. Before that, I spent over two years shipping production iOS in real-money gaming, one of the most regulated corners of tech.",
-      'So I work comfortably on both sides: solid software engineering, and AI that holds up in production.',
+      "I'm an AI Engineer at H2 Analytics, building the geospatial layer that lets AI agents reason about the physical world. Before that, I shipped production iOS at Gamesys and Bally's, so I bring solid software engineering to everything I build in AI.",
     ],
     facts: [
       { k: 'Now', v: 'AI Engineer · H2 Analytics' },
@@ -62,8 +59,6 @@ export const profile = {
       org: 'H2 Analytics',
       period: 'May 2026 – Present',
       current: true,
-      summary:
-        'Building the geospatial layer that lets AI agents reason about the physical world: an MCP spatial toolset for domain-scoped sub-agents and a DuckDB + COG ingestion service.',
       metrics: [
         { text: '7TB → 500GB', label: 'global map data, sliced' },
         { count: { to: 87, suffix: '%' }, label: 'map noise filtered' },
@@ -74,8 +69,6 @@ export const profile = {
       role: 'Software Engineer (iOS / Product Engineering)',
       org: "Bally's Interactive",
       period: 'Sept 2024 – Sept 2025',
-      summary:
-        'Reusable SwiftUI components and client–server geolocation integrations for a North American real-money gaming platform.',
       metrics: [
         { count: { to: 25, prefix: '+', suffix: '%' }, label: 'geolocation reliability' },
         { count: { to: 30, prefix: '−', suffix: '%' }, label: 'duplicated UI code' },
@@ -85,7 +78,6 @@ export const profile = {
       role: 'Software Engineer Intern (iOS)',
       org: 'Gamesys',
       period: 'May 2023 – Sept 2024',
-      summary: 'Real-time, state-driven iOS features on live services, shipped across brands and regulated regions.',
       metrics: [
         { count: { to: 35, prefix: '−', suffix: '%' }, label: 'production defects' },
         { count: { to: 0 }, label: 'production incidents' },
@@ -96,22 +88,25 @@ export const profile = {
       role: 'Machine Learning Engineer',
       org: 'University of Toronto',
       period: 'May 2023 – Sept 2023',
-      summary: 'A scalable LiDAR pipeline that detects urban tree canopies from point-cloud data.',
       metrics: [{ count: { to: 88.6, decimals: 1, suffix: '%' }, label: 'accuracy over 1 km²' }],
     },
   ] satisfies Role[],
 
   recommendation: {
-    quote: { lead: 'Among the best I have worked with,', emphasis: 'at any level.' },
-    support: 'Since May we have treated her as an engineer, not as a student.',
+    featured: {
+      quote: { lead: 'She arrived as a co-op student and has worked', emphasis: 'at the level of a senior engineer.' },
+      by: 'Senior Software Engineer',
+    },
+    quotes: [
+      { quote: 'Many of our developers have forgotten that she is a co-op student.', by: 'Chief Technology Officer & Staff Software Engineer' },
+      { quote: 'Among the best I have worked with, at any level.', by: 'Intermediate Developer, AI Team' },
+    ],
     stats: [
+      { count: { to: 60, suffix: '×' }, label: 'faster AI search in production' },
       { count: { to: 78 }, label: 'pull requests merged' },
       { count: { to: 150, suffix: '+' }, label: 'pull requests reviewed' },
-      { count: { to: 10, suffix: '×' }, label: 'less data read per search' },
     ] satisfies Metric[],
-    author: 'Adam Schulte',
-    title: 'Intermediate Developer, AI Team · H2 Analytics',
-    context: 'From his letter recommending me for Co-op Student of the Year 2026',
+    context: 'From four colleagues at H2 Analytics, including the CTO, nominating me for Co-op Student of the Year 2026.',
   },
 
   stack: [
@@ -134,7 +129,6 @@ export const profile = {
         { count: { to: 5 }, label: 'heartbeat classes' },
         { count: { to: 3 }, label: 'models audited' },
       ],
-      stack: ['PyTorch', 'Captum', 'SHAP', 'scikit-learn'],
       href: `${GH}/ecg-arrhythmia-xai`,
     },
     {
@@ -146,7 +140,6 @@ export const profile = {
         { count: { to: 97.1, decimals: 1, suffix: '%' }, label: 'test accuracy' },
         { count: { to: 40, prefix: '−', suffix: '%' }, label: 'GPU VRAM' },
       ],
-      stack: ['Python', 'Hugging Face', 'LoRA', 'PyTorch'],
       href: `${GH}/FinBERT-Financial-Sentiment-Analysis-with-Pre-trained-Language-Models`,
     },
     {
@@ -158,7 +151,6 @@ export const profile = {
         { count: { to: 28, prefix: '+', suffix: '%' }, label: 'classification accuracy' },
         { count: { to: 42, suffix: 'K' }, label: 'reviews analysed' },
       ],
-      stack: ['Python', 'scikit-learn', 'PyTorch', 'DistilBERT'],
       href: `${GH}/Sentiment-Analysis`,
     },
   ] satisfies Project[],

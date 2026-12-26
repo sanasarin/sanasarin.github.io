@@ -26,14 +26,7 @@ function ProjectCard({ p }: { p: Project }) {
         </dl>
       </div>
 
-      <div className="mt-auto flex flex-wrap items-end justify-between gap-4 pt-6">
-        <ul className="flex flex-wrap gap-2" aria-label="Tools">
-          {p.stack.map((s) => (
-            <li key={s} className="chip">
-              {s}
-            </li>
-          ))}
-        </ul>
+      <div className="mt-auto pt-6">
         {p.href && (
           <a
             href={p.href}
