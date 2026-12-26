@@ -56,7 +56,7 @@ export function Intro() {
   const words = profile.intro.tagline.split(' ')
 
   return (
-    <section ref={ref} className="intro" aria-label="Introduction">
+    <section ref={ref} id="top" className="intro" aria-label="Introduction">
       <h1 className="sr-only">
         {profile.name}, {profile.role}
       </h1>
