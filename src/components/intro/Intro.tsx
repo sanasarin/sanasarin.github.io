@@ -1,25 +1,7 @@
 import { useEffect, useRef } from 'react'
 import { profile } from '../../data/profile'
-import { PowerOnIntro, TIMELINE } from './engine'
+import { PowerOnIntro } from './engine'
 import './intro.css'
-
-const SEEN_KEY = 'intro-seen'
-
-function readSeen() {
-  try {
-    return localStorage.getItem(SEEN_KEY) === '1'
-  } catch {
-    return false
-  }
-}
-
-function markSeen() {
-  try {
-    localStorage.setItem(SEEN_KEY, '1')
-  } catch {
-    /* storage unavailable (private mode): replay next time */
-  }
-}
 
 export function Intro() {
   const ref = useRef<HTMLElement>(null)
@@ -40,10 +22,8 @@ export function Intro() {
         intro = new PowerOnIntro(root, {
           name: profile.name,
           prompt: profile.intro.prompt,
-          // Returning visitors go straight to the name reveal.
-          startAt: readSeen() ? TIMELINE.reveal : 0,
+          startAt: 0,
           reducedMotion,
-          onFinished: markSeen,
         })
       })
 
@@ -114,6 +94,11 @@ export function Intro() {
           Enter ↓
         </a>
       </div>
+
+      <a href="#about" className="intro-scroll" aria-label="Scroll to About">
+        <span>scroll</span>
+        <i aria-hidden="true" />
+      </a>
 
       <button type="button" className="intro-skip">
         Skip intro →

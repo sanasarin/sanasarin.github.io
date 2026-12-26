@@ -186,7 +186,6 @@ export type IntroOptions = {
   prompt: string
   startAt: number
   reducedMotion: boolean
-  onFinished?: () => void
 }
 
 export class PowerOnIntro {
@@ -202,7 +201,6 @@ export class PowerOnIntro {
   private t0 = 0
   private raf = 0
   private visible = true
-  private finished = false
   private aurOpacity = -1
   private lastTyped = ''
 
@@ -216,7 +214,7 @@ export class PowerOnIntro {
   private el: {
     aur: HTMLElement; scene: HTMLElement; laptop: HTMLElement; lid: HTMLElement; screen: HTMLElement
     boot: HTMLElement; prompt: HTMLElement; typed: HTMLElement; hud: HTMLElement
-    words: HTMLElement[]; highlights: HTMLElement[]; enter: HTMLElement; skip: HTMLElement
+    words: HTMLElement[]; highlights: HTMLElement[]; enter: HTMLElement; skip: HTMLElement; scrollCue: HTMLElement
   }
   private io: IntersectionObserver
   private ro: ResizeObserver
@@ -234,6 +232,7 @@ export class PowerOnIntro {
       screen: q('.laptop-screen'), boot: q('.laptop-boot'), prompt: q('.intro-prompt'), typed: q('.typed'),
       hud: q('.intro-hud'), words: [...root.querySelectorAll<HTMLElement>('.tagline span')],
       highlights: [...root.querySelectorAll<HTMLElement>('.highlights li')], enter: q('.enter'), skip: q('.intro-skip'),
+      scrollCue: q('.intro-scroll'),
     }
 
     const onMove = (e: PointerEvent) => {
@@ -418,7 +417,6 @@ export class PowerOnIntro {
     const t = (now - this.t0) / 1000
     this.drawFrame(t)
     this.updateDom(t)
-    if (!this.finished && t > TIMELINE.end) { this.finished = true; this.opts.onFinished?.() }
     this.raf = requestAnimationFrame(this.loop)
   }
 
@@ -485,6 +483,7 @@ export class PowerOnIntro {
     const after = T.hud + el.words.length * 0.07
     el.highlights.forEach((h, i) => h.classList.toggle('in', t > after + 0.2 + i * 0.12))
     el.enter.classList.toggle('in', t > after + 0.9)
+    el.scrollCue.classList.toggle('in', t > after + 1.6)
     const skipGone = t >= T.reveal
     el.skip.classList.toggle('hidden', skipGone)
     el.skip.tabIndex = skipGone ? -1 : 0

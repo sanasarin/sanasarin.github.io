@@ -331,6 +331,45 @@
 .intro-skip:hover { color: var(--color-ink); border-color: var(--color-mint); }
 .intro-skip.hidden { opacity: 0; pointer-events: none; }
 
+.intro-scroll {
+  position: absolute;
+  left: 50%;
+  bottom: max(24px, env(safe-area-inset-bottom));
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  color: #eaf6ff8c;
+  font: 11px var(--font-mono);
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  text-decoration: none;
+  opacity: 0;
+  transform: translate(-50%, 10px);
+  transition: opacity 0.8s, transform 0.8s, color 0.2s;
+}
+.intro-scroll.in { opacity: 1; transform: translate(-50%, 0); }
+.intro-scroll:hover { color: var(--color-mint); }
+.intro-scroll i {
+  position: relative;
+  width: 1px;
+  height: 44px;
+  overflow: hidden;
+  background: #eaf6ff26;
+}
+.intro-scroll i::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: -40%;
+  width: 1px;
+  height: 40%;
+  background: var(--color-mint);
+  animation: scroll-cue 1.8s cubic-bezier(0.6, 0, 0.3, 1) infinite;
+}
+@keyframes scroll-cue { to { top: 100%; } }
+
 @container (max-width: 620px) {
   .intro-prompt { padding: 12px 14px; font-size: 13px; }
   .intro-hud .tagline { font-size: 21px; }
@@ -339,5 +378,6 @@
 
 @media (prefers-reduced-motion: reduce) {
   .intro-aur i,
-  .laptop-glow { animation: none; }
+  .laptop-glow,
+  .intro-scroll i::after { animation: none; }
 }
