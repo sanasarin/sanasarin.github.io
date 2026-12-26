@@ -37,3 +37,99 @@
     }
   }
 }
+
+@layer components {
+  /* Faint aurora behind every section after the intro. */
+  .ambient {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background:
+      radial-gradient(40% 35% at 10% 20%, #2ee6c50f, transparent 70%),
+      radial-gradient(45% 40% at 90% 60%, #7c5cff1a, transparent 70%),
+      radial-gradient(35% 30% at 30% 95%, #b8a6ff0d, transparent 70%);
+  }
+
+  .heading em {
+    font-style: italic;
+    background: linear-gradient(90deg, var(--color-mint), var(--color-lilac));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    padding-right: 0.06em;
+  }
+
+  .text-gradient {
+    background: linear-gradient(90deg, var(--color-mint), var(--color-lilac));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .card {
+    position: relative;
+    overflow: hidden;
+    border-radius: 1.5rem;
+    border: 1px solid color-mix(in srgb, var(--color-ink) 10%, transparent);
+    background: linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--color-night-2) 70%, transparent),
+      color-mix(in srgb, var(--color-night) 85%, transparent)
+    );
+    transition: border-color 0.35s;
+  }
+  .card:hover {
+    border-color: color-mix(in srgb, var(--color-violet) 45%, transparent);
+  }
+
+  /* Cursor-following glow, position fed by useSpotlight(). */
+  .spot::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    background: radial-gradient(480px circle at var(--mx, 50%) var(--my, 50%), #7c5cff26, transparent 45%);
+    opacity: 0;
+    transition: opacity 0.4s;
+  }
+  .spot:hover::before {
+    opacity: 1;
+  }
+
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    border-radius: 999px;
+    border: 1px solid color-mix(in srgb, var(--color-ink) 12%, transparent);
+    background: color-mix(in srgb, var(--color-ink) 4%, transparent);
+    padding: 0.3rem 0.7rem;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    color: color-mix(in srgb, var(--color-ink) 75%, transparent);
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(28px);
+    filter: blur(8px);
+    transition:
+      opacity 0.9s cubic-bezier(0.2, 0.8, 0.2, 1),
+      transform 0.9s cubic-bezier(0.2, 0.8, 0.2, 1),
+      filter 0.9s;
+  }
+  .reveal.is-in {
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .reveal {
+      transform: none;
+      filter: none;
+      transition: opacity 0.4s;
+    }
+  }
+}
