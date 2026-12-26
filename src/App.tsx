@@ -2,12 +2,12 @@ import { useEffect } from 'react'
 import { Intro } from './components/intro/Intro'
 import { Nav } from './components/Nav'
 import { About } from './sections/About'
-import { Beyond } from './sections/Beyond'
 import { Contact } from './sections/Contact'
-import { Education } from './sections/Education'
 import { Experience } from './sections/Experience'
 import { Footer } from './sections/Footer'
 import { Projects } from './sections/Projects'
+import { Recommendation } from './sections/Recommendation'
+import { Stack } from './sections/Stack'
 
 /** Feeds the pointer position to `.spot` cards for their hover glow. */
 function useSpotlight() {
@@ -37,9 +37,9 @@ export default function App() {
       <main>
         <About />
         <Experience />
+        <Recommendation />
+        <Stack />
         <Projects />
-        <Education />
-        <Beyond />
         <Contact />
       </main>
       <Footer />

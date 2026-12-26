@@ -16,7 +16,7 @@ export function Contact() {
   }
 
   return (
-    <section id="contact" className="relative scroll-mt-24 overflow-hidden px-5 py-28 sm:px-8 sm:py-40" aria-labelledby="contact-title">
+    <section id="contact" className="relative scroll-mt-24 overflow-hidden px-5 py-20 sm:px-8 sm:py-28" aria-labelledby="contact-title">
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-x-0 top-1/2 -z-10 h-[520px] -translate-y-1/2 bg-[radial-gradient(45%_55%_at_35%_50%,#2ee6c526,transparent),radial-gradient(45%_55%_at_65%_50%,#7c5cff38,transparent)]"
@@ -41,13 +41,13 @@ export function Contact() {
           </p>
         </Reveal>
         <Reveal delay={80}>
-          <h2 id="contact-title" className="heading mt-6 font-serif text-5xl leading-[1.02] sm:text-7xl lg:text-8xl">
+          <h2 id="contact-title" className="heading mt-6 font-serif text-5xl leading-[1.02] sm:text-7xl">
             Let’s build something <em>intelligent.</em>
           </h2>
         </Reveal>
         <Reveal delay={160}>
           <p className="mx-auto mt-6 max-w-xl text-lg text-ink/70">
-            I'm open to AI engineering roles and collaborations. Email is the fastest way to reach me.
+            I'm open to software engineering and AI engineering roles. Email is the fastest way to reach me.
           </p>
         </Reveal>
         <Reveal delay={220}>

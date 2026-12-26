@@ -3,8 +3,8 @@ import { useEffect, useState } from 'react'
 const LINKS = [
   ['about', 'About'],
   ['work', 'Work'],
+  ['stack', 'Stack'],
   ['projects', 'Projects'],
-  ['beyond', 'Beyond'],
   ['contact', 'Contact'],
 ] as const
 
@@ -27,8 +27,8 @@ export function Nav() {
       },
       { rootMargin: '-45% 0px -50% 0px' },
     )
-    // Sections without a nav link (e.g. education) clear the highlight.
-    for (const id of [...LINKS.map(([id]) => id), 'education']) {
+    // Sections without a nav link (the recommendation) clear the highlight.
+    for (const id of [...LINKS.map(([id]) => id), 'praise']) {
       const el = document.getElementById(id)
       if (el) io.observe(el)
     }
